@@ -1,0 +1,52 @@
+SET
+--- Administrators: jāredz visas 36000 atzīmes
+SET
+ count 
+-------
+ 36000
+(1 row)
+
+--- Skolēns (id 1): jāredz tikai savas 30 atzīmes (10 priekšmeti x 3)
+SET
+ set_config 
+------------
+ 3
+(1 row)
+
+ count 
+-------
+    30
+(1 row)
+
+--- Vecāks: jāredz bērna 30 atzīmes
+SET
+ set_config 
+------------
+ 4
+(1 row)
+
+ count 
+-------
+    30
+(1 row)
+
+--- Skolotājs 1: jāredz tikai pašu izliktās atzīmes
+SET
+ set_config 
+------------
+ 2
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+
+--- Skolēns mēģina ierakstīt atzīmi: jābūt KĻŪDAI
+SET
+ set_config 
+------------
+ 3
+(1 row)
+
+ERROR:  new row violates row-level security policy "lomu_piekluve_rakstisana" for table "atzimes"
