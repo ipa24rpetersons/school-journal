@@ -1,0 +1,11 @@
+     tabula      | rindas |           kontrolsumma           
+-----------------+--------+----------------------------------
+ skolotaji       |    100 | 2eabd4d8fe203b8ebe62e6eb25495174
+ klases          |     40 | 8d177c34a2808c1b58acb1ef3c3bb41d
+ skoleni         |   1200 | 5259dd0c68fb92f17c823e37ca60a76f
+ prieksmeti      |     10 | fca477e9528e31f309bc16af56c17e0b
+ atzimes         |  36000 | 98b35822fc944248a55996c4d0a1dd30
+ kavejumi        |   1874 | db863050b4ff06e32baf734235a28b85
+ stundu_saraksts |   1200 | b8f0a985be7e16441ef48eb93a7079ae
+(7 rows)
+
