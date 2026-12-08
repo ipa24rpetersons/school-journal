@@ -74,6 +74,9 @@ $pdo->commit();
 <body>
   <p>Loma: <b><?= htmlspecialchars($l['loma']) ?></b> | Skola: <?= (int)$l['skola_id'] ?> | <a href="/?a=iziet">Iziet</a></p>
   <h1>Atzīmes</h1>
+    <?php if (in_array($l['loma'], ['skolotajs', 'administrators'], true)): ?>
+    <p><a href="/grade_add.php">+ Pievienot atzīmi</a></p>
+  <?php endif; ?>
   <p>Kopā redzamas: <?= (int)$kopa ?> (zemāk jaunākās 50)</p>
   <table border="1" cellpadding="4">
     <tr><th>Skolēns</th><th>Priekšmets</th><th>Atzīme</th><th>Veids</th><th>Datums</th></tr>
