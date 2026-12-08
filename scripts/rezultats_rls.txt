@@ -1,0 +1,40 @@
+--- 1. Nav izvēlēta skola: jāredz 0 skolēnu
+ skoleni 
+---------
+       0
+(1 row)
+
+--- 2. Skola 1: jāredz 1200 skolēnu un 36000 atzīmes
+SET
+ skoleni 
+---------
+    1200
+(1 row)
+
+ atzimes 
+---------
+   36000
+(1 row)
+
+--- 3. Skola 2: jāredz 250 skolēnu un 7500 atzīmes
+SET
+ skoleni 
+---------
+     250
+(1 row)
+
+ atzimes 
+---------
+    7500
+(1 row)
+
+--- 4. Skola 2 grib redzēt 1. skolas skolēnu ar id 1: jābūt 0 rindu
+ id | pilns_vards | klase_id | skola_id 
+----+-------------+----------+----------
+(0 rows)
+
+--- 5. Skola 2 grib ierakstīt atzīmi 1. skolas skolēnam: jābūt KĻŪDAI
+ERROR:  insert or update on table "atzimes" violates foreign key constraint "atzimes_skolens_skola_fk"
+DETAIL:  Key is not present in table "skoleni".
+--- 6. Skola 2 grib ierakstīt datus uz 1. skolas vārda: jābūt KĻŪDAI
+ERROR:  new row violates row-level security policy for table "atzimes"
