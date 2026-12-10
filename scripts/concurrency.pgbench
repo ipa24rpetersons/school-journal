@@ -1,0 +1,9 @@
+\set sid random(1,20)
+\set pid random(1,2)
+\set d random(1,20)
+BEGIN;
+SELECT set_config('app.skola_id','1',true), set_config('app.loma','administrators',true);
+INSERT INTO atzimes (skolens_id, prieksmets_id, skolotajs_id, atzime, atzimes_veids, datums, skola_id)
+VALUES (:sid, :pid, 8, 5, 'tests', DATE '2000-01-01' + :d, 1)
+ON CONFLICT DO NOTHING;
+END;
