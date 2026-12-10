@@ -1,7 +1,3 @@
--- pirms_parbaude.sql
--- Katrai tabulai saskaita rindas un izveido kontrolsummu (md5) no visa satura.
--- Pēc migrācijas palaidīsim to pašu un salīdzināsim rezultātus.
-
 SELECT 'skolotaji' AS tabula, count(*) AS rindas,
        md5(string_agg(concat_ws('|', id, pilns_vards, epasts), ',' ORDER BY id)) AS kontrolsumma
 FROM skolotaji

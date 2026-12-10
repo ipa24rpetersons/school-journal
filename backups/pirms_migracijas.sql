@@ -1,11 +1,5 @@
---
--- PostgreSQL database dump
---
-
 \restrict K0KZSed3sAApDC4c8zmKZ3HBqnSR1gUKckYtnCjhu7JWxtNy8Ca3x8SANozBki1
 
--- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
--- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -18,18 +12,9 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
---
--- Name: public; Type: SCHEMA; Schema: -; Owner: journal
---
-
--- *not* creating schema, since initdb creates it
-
 
 ALTER SCHEMA public OWNER TO journal;
 
---
--- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: journal
---
 
 COMMENT ON SCHEMA public IS '';
 
@@ -37,10 +22,6 @@ COMMENT ON SCHEMA public IS '';
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
-
---
--- Name: atzimes; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.atzimes (
     id integer NOT NULL,
@@ -56,9 +37,6 @@ CREATE TABLE public.atzimes (
 
 ALTER TABLE public.atzimes OWNER TO journal;
 
---
--- Name: atzimes_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.atzimes_id_seq
     AS integer
@@ -71,16 +49,8 @@ CREATE SEQUENCE public.atzimes_id_seq
 
 ALTER SEQUENCE public.atzimes_id_seq OWNER TO journal;
 
---
--- Name: atzimes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
 
 ALTER SEQUENCE public.atzimes_id_seq OWNED BY public.atzimes.id;
-
-
---
--- Name: kavejumi; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.kavejumi (
     id integer NOT NULL,
@@ -90,12 +60,7 @@ CREATE TABLE public.kavejumi (
     attaisnots boolean DEFAULT false NOT NULL
 );
 
-
 ALTER TABLE public.kavejumi OWNER TO journal;
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.kavejumi_id_seq
     AS integer
@@ -105,19 +70,9 @@ CREATE SEQUENCE public.kavejumi_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNER TO journal;
 
---
--- Name: kavejumi_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNED BY public.kavejumi.id;
-
-
---
--- Name: klases; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.klases (
     id integer NOT NULL,
@@ -125,12 +80,7 @@ CREATE TABLE public.klases (
     audzinatajs_id integer
 );
 
-
 ALTER TABLE public.klases OWNER TO journal;
-
---
--- Name: klases_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.klases_id_seq
     AS integer
@@ -140,31 +90,16 @@ CREATE SEQUENCE public.klases_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.klases_id_seq OWNER TO journal;
 
---
--- Name: klases_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.klases_id_seq OWNED BY public.klases.id;
-
-
---
--- Name: prieksmeti; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.prieksmeti (
     id integer NOT NULL,
     nosaukums text NOT NULL
 );
 
-
 ALTER TABLE public.prieksmeti OWNER TO journal;
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.prieksmeti_id_seq
     AS integer
@@ -174,19 +109,9 @@ CREATE SEQUENCE public.prieksmeti_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNER TO journal;
 
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNED BY public.prieksmeti.id;
-
-
---
--- Name: skoleni; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skoleni (
     id integer NOT NULL,
@@ -194,12 +119,7 @@ CREATE TABLE public.skoleni (
     klase_id integer NOT NULL
 );
 
-
 ALTER TABLE public.skoleni OWNER TO journal;
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skoleni_id_seq
     AS integer
@@ -209,19 +129,9 @@ CREATE SEQUENCE public.skoleni_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skoleni_id_seq OWNER TO journal;
 
---
--- Name: skoleni_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skoleni_id_seq OWNED BY public.skoleni.id;
-
-
---
--- Name: skolotaji; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skolotaji (
     id integer NOT NULL,
@@ -229,12 +139,7 @@ CREATE TABLE public.skolotaji (
     epasts text NOT NULL
 );
 
-
 ALTER TABLE public.skolotaji OWNER TO journal;
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skolotaji_id_seq
     AS integer
@@ -244,19 +149,9 @@ CREATE SEQUENCE public.skolotaji_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skolotaji_id_seq OWNER TO journal;
 
---
--- Name: skolotaji_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skolotaji_id_seq OWNED BY public.skolotaji.id;
-
-
---
--- Name: stundu_saraksts; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.stundu_saraksts (
     id integer NOT NULL,
@@ -269,12 +164,7 @@ CREATE TABLE public.stundu_saraksts (
     CONSTRAINT stundu_saraksts_stundas_nr_check CHECK (((stundas_nr >= 1) AND (stundas_nr <= 10)))
 );
 
-
 ALTER TABLE public.stundu_saraksts OWNER TO journal;
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.stundu_saraksts_id_seq
     AS integer
@@ -287,65 +177,21 @@ CREATE SEQUENCE public.stundu_saraksts_id_seq
 
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNER TO journal;
 
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNED BY public.stundu_saraksts.id;
-
-
---
--- Name: atzimes id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes ALTER COLUMN id SET DEFAULT nextval('public.atzimes_id_seq'::regclass);
 
-
---
--- Name: kavejumi id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi ALTER COLUMN id SET DEFAULT nextval('public.kavejumi_id_seq'::regclass);
-
-
---
--- Name: klases id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases ALTER COLUMN id SET DEFAULT nextval('public.klases_id_seq'::regclass);
 
-
---
--- Name: prieksmeti id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti ALTER COLUMN id SET DEFAULT nextval('public.prieksmeti_id_seq'::regclass);
-
-
---
--- Name: skoleni id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni ALTER COLUMN id SET DEFAULT nextval('public.skoleni_id_seq'::regclass);
 
-
---
--- Name: skolotaji id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji ALTER COLUMN id SET DEFAULT nextval('public.skolotaji_id_seq'::regclass);
 
-
---
--- Name: stundu_saraksts id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts ALTER COLUMN id SET DEFAULT nextval('public.stundu_saraksts_id_seq'::regclass);
-
-
---
--- Data for Name: atzimes; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.atzimes (id, skolens_id, prieksmets_id, skolotajs_id, atzime, atzimes_veids, datums) FROM stdin;
 1	1	1	8	10	ikdienas	2026-11-28

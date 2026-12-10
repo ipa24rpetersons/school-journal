@@ -1,7 +1,3 @@
--- 007_pieteiksanas.sql
--- Funkcija pieteikšanai: atrod lietotāju pēc e-pasta, apejot RLS.
--- Atgriež tikai to, kas vajadzīgs paroles pārbaudei.
-
 CREATE FUNCTION atrast_lietotaju(p_epasts TEXT)
 RETURNS TABLE (id INTEGER, skola_id INTEGER, paroles_hash TEXT, loma TEXT)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$

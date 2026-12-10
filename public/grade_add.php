@@ -1,9 +1,4 @@
 <?php
-// public/grade_add.php
-// Teacher (or administrator) adds a grade.
-// Duplicates are stopped by the UNIQUE constraint in the database,
-// permissions are stopped by Row-Level Security.
-
 session_start();
 require __DIR__ . '/../app/db.php';
 
@@ -19,7 +14,6 @@ $kluda = null;
 $pdo = savienojums($l['skola_id'], $l['loma'], $l['id']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Skolotājs raksta tikai savā vārdā. Administrators norāda skolotāja id.
     if ($l['loma'] === 'skolotajs') {
         $skolotajs_id = (int)$pdo->query('SELECT pasreizejais_skolotajs_id()')->fetchColumn();
     } else {
@@ -37,7 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     try {
-        // SAVEPOINT, lai kļūda neatceļ visu transakciju (un app.* iestatījumus)
         $pdo->exec('SAVEPOINT ievade');
         $st = $pdo->prepare(
             'INSERT INTO atzimes (skolens_id, prieksmets_id, skolotajs_id, atzime, atzimes_veids, datums, skola_id)
@@ -63,7 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Saraksti izvēlnēm (RLS jau ierobežo uz šīs skolas datiem)
 $skoleni = $pdo->query(
     'SELECT s.id, s.pilns_vards, k.nosaukums
        FROM skoleni s JOIN klases k ON k.id = s.klase_id

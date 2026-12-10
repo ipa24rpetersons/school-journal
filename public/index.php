@@ -1,6 +1,4 @@
 <?php
-// public/index.php
-// Pieteikšanās, iziešana un atzīmju saraksts vienā failā (sākumam).
 
 session_start();
 require __DIR__ . '/../app/db.php';
@@ -8,14 +6,12 @@ require __DIR__ . '/../app/db.php';
 $darbiba = $_GET['a'] ?? 'atzimes';
 $kluda = null;
 
-// --- iziet ---
 if ($darbiba === 'iziet') {
     session_destroy();
     header('Location: /?a=pieteikties');
     exit;
 }
 
-// --- pieteikties ---
 if ($darbiba === 'pieteikties') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo = savienojums();
@@ -24,7 +20,6 @@ if ($darbiba === 'pieteikties') {
         $rinda = $st->fetch(PDO::FETCH_NUM);
         $pdo->commit();
 
-        // Vienāds ziņojums gan nepareizam e-pastam, gan parolei
         if ($rinda && password_verify($_POST['parole'] ?? '', $rinda[2])) {
             session_regenerate_id(true);
             $_SESSION['lietotajs'] = ['id' => $rinda[0], 'skola_id' => $rinda[1], 'loma' => $rinda[3]];
@@ -49,14 +44,12 @@ if ($darbiba === 'pieteikties') {
     exit;
 }
 
-// --- atzīmes (tikai pieteikušies) ---
 $l = $_SESSION['lietotajs'] ?? null;
 if (!$l) {
     header('Location: /?a=pieteikties');
     exit;
 }
 
-// RLS pati nofiltrē, ko šis lietotājs drīkst redzēt, tāpēc nav WHERE pēc skolas
 $pdo = savienojums($l['skola_id'], $l['loma'], $l['id']);
 $rindas = $pdo->query(
     'SELECT s.pilns_vards, p.nosaukums, a.atzime, a.atzimes_veids, a.datums

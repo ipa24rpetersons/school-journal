@@ -1,16 +1,13 @@
--- 006_lietotaji_lomas.sql
--- Lietotāji, lomas un tiesības vienas skolas iekšienē.
-
 BEGIN;
 
 CREATE TABLE lietotaji (
     id            SERIAL PRIMARY KEY,
     skola_id      INTEGER NOT NULL REFERENCES skolas(id),
     epasts        TEXT NOT NULL UNIQUE,
-    paroles_hash  TEXT NOT NULL,   -- parole NEKAD netiek glabāta tīrā tekstā
+    paroles_hash  TEXT NOT NULL,  
     loma          TEXT NOT NULL CHECK (loma IN ('administrators','skolotajs','skolens','vecaks')),
-    skolotajs_id  INTEGER,         -- aizpildīts, ja loma = skolotajs
-    skolens_id    INTEGER,         -- aizpildīts, ja loma = skolens
+    skolotajs_id  INTEGER,   
+    skolens_id    INTEGER,  
     FOREIGN KEY (skolotajs_id, skola_id) REFERENCES skolotaji (id, skola_id),
     FOREIGN KEY (skolens_id, skola_id)   REFERENCES skoleni (id, skola_id),
     CHECK (
@@ -20,7 +17,6 @@ CREATE TABLE lietotaji (
     )
 );
 
--- Vecāks <-> bērns (vienam vecākam var būt vairāki bērni)
 CREATE TABLE vecaki_skoleni (
     lietotajs_id  INTEGER NOT NULL REFERENCES lietotaji(id) ON DELETE CASCADE,
     skolens_id    INTEGER NOT NULL REFERENCES skoleni(id),
@@ -41,8 +37,6 @@ CREATE POLICY skolas_izolacija ON vecaki_skoleni TO lietotne
     USING (skola_id = NULLIF(current_setting('app.skola_id', true), '')::int)
     WITH CHECK (skola_id = NULLIF(current_setting('app.skola_id', true), '')::int);
 
--- Palīgfunkcijas: ko drīkst redzēt pašreizējais lietotājs.
--- Lietotne pēc pieteikšanās iestata: app.loma, app.lietotajs_id
 CREATE FUNCTION pasreizejais_skolens_ids() RETURNS SETOF INTEGER
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     SELECT skolens_id FROM lietotaji
@@ -62,9 +56,6 @@ $$;
 
 GRANT EXECUTE ON FUNCTION pasreizejais_skolens_ids(), pasreizejais_skolotajs_id() TO lietotne;
 
--- Otrs RLS slānis: atzīmes un kavējumi pēc lomas.
--- Politikas ar vienādu komandu apvienojas ar OR, bet papildus skolas politikai
--- jāizpildās arī šai, tāpēc izmantojam RESTRICTIVE.
 CREATE POLICY lomu_piekluve_lasisana ON atzimes AS RESTRICTIVE FOR SELECT TO lietotne
 USING (
     current_setting('app.loma', true) = 'administrators'
@@ -82,7 +73,6 @@ USING (
     OR current_setting('app.loma', true) = 'skolotajs'
 );
 
--- Rakstīt atzīmes drīkst tikai skolotājs (savā vārdā) vai administrators
 CREATE POLICY lomu_piekluve_rakstisana ON atzimes AS RESTRICTIVE FOR INSERT TO lietotne
 WITH CHECK (
     current_setting('app.loma', true) = 'administrators'
