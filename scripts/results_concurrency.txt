@@ -8,6 +8,6 @@ maximum number of tries: 1
 number of transactions per client: 100
 number of transactions actually processed: 2000/2000
 number of failed transactions: 0 (0.000%)
-latency average = 15.328 ms
-initial connection time = 45.039 ms
-tps = 1304.764216 (without initial connection time)
+latency average = 17.544 ms
+initial connection time = 35.637 ms
+tps = 1139.993479 (without initial connection time)
