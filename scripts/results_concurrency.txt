@@ -1,4 +1,4 @@
-pgbench (16.16 (Debian 16.16-1.pgdg13+1))
+]633;E;docker exec -e PGPASSWORD=lietotne_dev journal-db pgbench -h localhost -U lietotne -n -c 20 -j 2 -t 100 -f /tmp/concurrency.pgbench journal;4c98501b-81b3-4fc8-9be8-41e40e052ed8]633;Cpgbench (16.16 (Debian 16.16-1.pgdg13+1))
 transaction type: /tmp/concurrency.pgbench
 scaling factor: 1
 query mode: simple
@@ -8,6 +8,16 @@ maximum number of tries: 1
 number of transactions per client: 100
 number of transactions actually processed: 2000/2000
 number of failed transactions: 0 (0.000%)
-latency average = 17.544 ms
-initial connection time = 35.637 ms
-tps = 1139.993479 (without initial connection time)
+latency average = 7.073 ms
+initial connection time = 29.780 ms
+tps = 2827.618481 (without initial connection time)
+ ierakstu_skaits 
+-----------------
+             731
+(1 row)
+
+ dublikati 
+-----------
+         0
+(1 row)
+

@@ -1,0 +1,11 @@
+SET
+--- 1. Skolens megina ierakstit kavejumu: jabut KLUDAI
+SET
+ERROR:  new row violates row-level security policy "lomu_piekluve_rakstisana" for table "kavejumi"
+--- 2. Skolotajs ieraksta kavejumu: jabut INSERT 0 1
+SET
+INSERT 0 1
+--- 3. Tas pats velreiz: jabut KLUDAI (dublikats)
+--- 4. Skolotajs megina dzest: jabut DELETE 0
+ERROR:  duplicate key value violates unique constraint "kavejumi_skolens_id_prieksmets_id_datums_key"
+DELETE 0
