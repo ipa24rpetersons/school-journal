@@ -34,6 +34,7 @@ $dienas = [1 => 'Pirmdiena', 2 => 'Otrdiena', 3 => 'Trešdiena', 4 => 'Ceturtdie
 <html lang="lv">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="/style.css">
   <title>Stundu saraksts</title>
 </head>
 <body>

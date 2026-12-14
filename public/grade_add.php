@@ -73,6 +73,7 @@ $pdo->commit();
 <html lang="lv">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="/style.css">
   <title>Pievienot atzīmi</title>
 </head>
 <body>
