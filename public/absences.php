@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msg = $st->rowCount() ? 'Kavējums atjaunināts' : 'Kavējums netika atrasts';
         } elseif ($act === 'add_excuse') {
             $st = $pdo->prepare(
-                'INSERT INTO attaisinajumi (skola_id, skolens_id, datums_no, datums_lidz, iemesls, iesniedza_id)
+                'INSERT INTO attaisnojumi (skola_id, skolens_id, datums_no, datums_lidz, iemesls, iesniedza_id)
                  VALUES (?, ?, ?, ?, ?, ?)'
             );
             $st->execute([
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 trim($_POST['iemesls'] ?? ''),
                 $l['id'],
             ]);
-            $msg = 'Attaisinājums saglabāts. Kavējumi šajā periodā ir atzīmēti kā attaisināti.';
+            $msg = 'Attaisnojums saglabāts. Kavējumi šajā periodā ir atzīmēti kā attaisnoti.';
         }
 
         $pdo->exec('RELEASE SAVEPOINT ievade');
@@ -144,7 +144,7 @@ if ($staff) {
 
 $excuses = $pdo->query(
     'SELECT s.pilns_vards, a.datums_no, a.datums_lidz, a.iemesls
-       FROM attaisinajumi a
+       FROM attaisnojumi a
        JOIN skoleni s ON s.id = a.skolens_id
       ORDER BY a.id DESC
       LIMIT 30'
@@ -202,8 +202,8 @@ $filters_on = count($base_query) > 0;
 
   <div class="stats">
     <div class="stat"><span><?= $total ?></span>Kopā</div>
-    <div class="stat"><span><?= $total_excused ?></span>Attaisināti</div>
-    <div class="stat"><span><?= $total_unexcused ?></span>Neattaisināti</div>
+    <div class="stat"><span><?= $total_excused ?></span>Attaisnoti</div>
+    <div class="stat"><span><?= $total_unexcused ?></span>Neattaisnoti</div>
   </div>
 
   <form method="get" class="filters">
@@ -231,8 +231,8 @@ $filters_on = count($base_query) > 0;
     <label>Statuss
       <select name="statuss">
         <option value="">Visi</option>
-        <option value="0" <?= $f_status === '0' ? 'selected' : '' ?>>Neattaisināti</option>
-        <option value="1" <?= $f_status === '1' ? 'selected' : '' ?>>Attaisināti</option>
+        <option value="0" <?= $f_status === '0' ? 'selected' : '' ?>>Neattaisnoti</option>
+        <option value="1" <?= $f_status === '1' ? 'selected' : '' ?>>Attaisnoti</option>
       </select>
     </label>
     <label>No <input type="date" name="no" value="<?= htmlspecialchars($f_from) ?>"></label>
@@ -261,14 +261,14 @@ $filters_on = count($base_query) > 0;
             <td><?= htmlspecialchars($r[2]) ?></td>
             <td><?= htmlspecialchars($r[3]) ?></td>
             <td><?= htmlspecialchars($r[4]) ?></td>
-            <td><span class="tag <?= $r[5] ? 'tag-ok' : 'tag-no' ?>"><?= $r[5] ? 'Attaisināts' : 'Neattaisināts' ?></span></td>
+            <td><span class="tag <?= $r[5] ? 'tag-ok' : 'tag-no' ?>"><?= $r[5] ? 'Attaisnots' : 'Neattaisnots' ?></span></td>
             <?php if ($staff): ?>
               <td>
                 <form method="post" class="row-form">
                   <input type="hidden" name="act" value="set_excused">
                   <input type="hidden" name="id" value="<?= (int)$r[0] ?>">
                   <input type="hidden" name="value" value="<?= $r[5] ? '0' : '1' ?>">
-                  <button type="submit" class="btn-small"><?= $r[5] ? 'Atcelt' : 'Attaisināt' ?></button>
+                  <button type="submit" class="btn-small"><?= $r[5] ? 'Atcelt' : 'Attaisnot' ?></button>
                 </form>
               </td>
             <?php endif; ?>
@@ -311,7 +311,7 @@ $filters_on = count($base_query) > 0;
   <?php endif; ?>
 
   <details class="fold">
-    <summary>Iesniegt attaisinājumu</summary>
+    <summary>Iesniegt attaisnojumu</summary>
     <form method="post">
       <input type="hidden" name="act" value="add_excuse">
       <p><label>Skolēns
@@ -329,9 +329,9 @@ $filters_on = count($base_query) > 0;
   </details>
 
   <details class="fold">
-    <summary>Iesniegtie attaisinājumi (<?= count($excuses) ?>)</summary>
+    <summary>Iesniegtie attaisnojumi (<?= count($excuses) ?>)</summary>
     <?php if (!$excuses): ?>
-      <p class="muted">Attaisinājumu nav.</p>
+      <p class="muted">Attaisnojumi nav.</p>
     <?php else: ?>
     <div class="table-wrap">
       <table>
