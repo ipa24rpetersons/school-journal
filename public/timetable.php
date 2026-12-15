@@ -38,7 +38,7 @@ $dienas = [1 => 'Pirmdiena', 2 => 'Otrdiena', 3 => 'Trešdiena', 4 => 'Ceturtdie
   <title>Stundu saraksts</title>
 </head>
 <body>
-  <p><a href="/?a=atzimes">← Atzīmes</a> | <a href="/?a=iziet">Iziet</a></p>
+  <?php require __DIR__ . '/../app/nav.php'; ?>
   <h1>Stundu saraksts</h1>
 
   <form method="get">

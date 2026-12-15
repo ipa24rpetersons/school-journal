@@ -77,7 +77,8 @@ $pdo->commit();
   <title>Pievienot atzīmi</title>
 </head>
 <body>
-  <p><a href="/?a=atzimes">← Atzīmes</a> | <a href="/?a=iziet">Iziet</a></p>
+ <body>
+  <?php require __DIR__ . '/../app/nav.php'; ?>
   <h1>Pievienot atzīmi</h1>
 
   <?php if ($zinojums): ?>
