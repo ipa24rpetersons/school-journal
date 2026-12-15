@@ -1,5 +1,16 @@
 <?php
 
+function loma_nosaukums(string $loma): string
+{
+    $nosaukumi = [
+        'administrators' => 'administrators',
+        'skolotajs'      => 'skolotājs',
+        'skolens'        => 'skolēns',
+        'vecaks'         => 'vecāks',
+    ];
+    return $nosaukumi[$loma] ?? $loma;
+}
+
 function savienojums(?int $skola_id = null, ?string $loma = null, ?int $lietotajs_id = null): PDO
 {
     $host = getenv('DB_HOST') ?: 'localhost';

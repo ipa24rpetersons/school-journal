@@ -109,8 +109,7 @@ asort($subjects);
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <p>Loma: <b><?= htmlspecialchars($l['loma']) ?></b> | Skola: <?= (int)$l['skola_id'] ?> | <a href="/?a=atzimes">Atzīmes</a> | <a href="/absences.php">Kavējumi</a> | <a href="/timetable.php">Stundu saraksts</a> | <a href="/?a=iziet">Iziet</a></p>
-
+  <p>Tiesības: <b><?= htmlspecialchars(loma_nosaukums($l['loma'])) ?></b> <span class="sep">/</span> <?= (int)$l['skola_id'] ?>. skola <span class="sep">/</span> <a href="/?a=atzimes">Atzīmes</a> <a href="/absences.php">Kavējumi</a> <a href="/timetable.php">Stundu saraksts</a> <a href="/?a=iziet">Iziet</a></p>
   <div class="page-head">
     <h1><?= $teacher_view ? 'Atzīmes' : 'Manas atzīmes' ?></h1>
     <?php if ($teacher_view): ?>
