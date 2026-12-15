@@ -331,7 +331,7 @@ $filters_on = count($base_query) > 0;
   <details class="fold">
     <summary>Iesniegtie attaisnojumi (<?= count($excuses) ?>)</summary>
     <?php if (!$excuses): ?>
-      <p class="muted">Attaisnojumi nav.</p>
+      <p class="muted">Attaisnojumu nav.</p>
     <?php else: ?>
     <div class="table-wrap">
       <table>
