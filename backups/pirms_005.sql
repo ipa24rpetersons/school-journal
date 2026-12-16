@@ -1,11 +1,4 @@
---
--- PostgreSQL database dump
---
-
 \restrict TYIBXC0sDUDda2Cnv7Uw5dhebrPdLKD6zIuaY7kydxqHsx2oxSmb03Do5UFIgcB
-
--- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
--- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -18,29 +11,13 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
---
--- Name: public; Type: SCHEMA; Schema: -; Owner: journal
---
-
--- *not* creating schema, since initdb creates it
-
-
 ALTER SCHEMA public OWNER TO journal;
 
---
--- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: journal
---
-
 COMMENT ON SCHEMA public IS '';
-
 
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
-
---
--- Name: atzimes; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.atzimes (
     id integer NOT NULL,
@@ -57,10 +34,6 @@ CREATE TABLE public.atzimes (
 
 ALTER TABLE public.atzimes OWNER TO journal;
 
---
--- Name: atzimes_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
-
 CREATE SEQUENCE public.atzimes_id_seq
     AS integer
     START WITH 1
@@ -69,19 +42,9 @@ CREATE SEQUENCE public.atzimes_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.atzimes_id_seq OWNER TO journal;
 
---
--- Name: atzimes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.atzimes_id_seq OWNED BY public.atzimes.id;
-
-
---
--- Name: kavejumi; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.kavejumi (
     id integer NOT NULL,
@@ -92,12 +55,7 @@ CREATE TABLE public.kavejumi (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.kavejumi OWNER TO journal;
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.kavejumi_id_seq
     AS integer
@@ -107,19 +65,9 @@ CREATE SEQUENCE public.kavejumi_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNER TO journal;
 
---
--- Name: kavejumi_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNED BY public.kavejumi.id;
-
-
---
--- Name: klases; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.klases (
     id integer NOT NULL,
@@ -128,12 +76,7 @@ CREATE TABLE public.klases (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.klases OWNER TO journal;
-
---
--- Name: klases_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.klases_id_seq
     AS integer
@@ -143,19 +86,9 @@ CREATE SEQUENCE public.klases_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.klases_id_seq OWNER TO journal;
 
---
--- Name: klases_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.klases_id_seq OWNED BY public.klases.id;
-
-
---
--- Name: prieksmeti; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.prieksmeti (
     id integer NOT NULL,
@@ -163,12 +96,7 @@ CREATE TABLE public.prieksmeti (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.prieksmeti OWNER TO journal;
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.prieksmeti_id_seq
     AS integer
@@ -178,19 +106,9 @@ CREATE SEQUENCE public.prieksmeti_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNER TO journal;
 
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNED BY public.prieksmeti.id;
-
-
---
--- Name: skolas; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skolas (
     id integer NOT NULL,
@@ -200,10 +118,6 @@ CREATE TABLE public.skolas (
 
 ALTER TABLE public.skolas OWNER TO journal;
 
---
--- Name: skolas_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
-
 CREATE SEQUENCE public.skolas_id_seq
     AS integer
     START WITH 1
@@ -212,19 +126,9 @@ CREATE SEQUENCE public.skolas_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skolas_id_seq OWNER TO journal;
 
---
--- Name: skolas_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skolas_id_seq OWNED BY public.skolas.id;
-
-
---
--- Name: skoleni; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skoleni (
     id integer NOT NULL,
@@ -233,12 +137,7 @@ CREATE TABLE public.skoleni (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.skoleni OWNER TO journal;
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skoleni_id_seq
     AS integer
@@ -248,19 +147,9 @@ CREATE SEQUENCE public.skoleni_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skoleni_id_seq OWNER TO journal;
 
---
--- Name: skoleni_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skoleni_id_seq OWNED BY public.skoleni.id;
-
-
---
--- Name: skolotaji; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skolotaji (
     id integer NOT NULL,
@@ -269,12 +158,7 @@ CREATE TABLE public.skolotaji (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.skolotaji OWNER TO journal;
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skolotaji_id_seq
     AS integer
@@ -284,19 +168,9 @@ CREATE SEQUENCE public.skolotaji_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skolotaji_id_seq OWNER TO journal;
 
---
--- Name: skolotaji_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skolotaji_id_seq OWNED BY public.skolotaji.id;
-
-
---
--- Name: stundu_saraksts; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.stundu_saraksts (
     id integer NOT NULL,
@@ -310,12 +184,7 @@ CREATE TABLE public.stundu_saraksts (
     CONSTRAINT stundu_saraksts_stundas_nr_check CHECK (((stundas_nr >= 1) AND (stundas_nr <= 10)))
 );
 
-
 ALTER TABLE public.stundu_saraksts OWNER TO journal;
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.stundu_saraksts_id_seq
     AS integer
@@ -325,75 +194,25 @@ CREATE SEQUENCE public.stundu_saraksts_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNER TO journal;
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
 
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNED BY public.stundu_saraksts.id;
 
-
---
--- Name: atzimes id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes ALTER COLUMN id SET DEFAULT nextval('public.atzimes_id_seq'::regclass);
-
-
---
--- Name: kavejumi id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi ALTER COLUMN id SET DEFAULT nextval('public.kavejumi_id_seq'::regclass);
 
-
---
--- Name: klases id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases ALTER COLUMN id SET DEFAULT nextval('public.klases_id_seq'::regclass);
-
-
---
--- Name: prieksmeti id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti ALTER COLUMN id SET DEFAULT nextval('public.prieksmeti_id_seq'::regclass);
 
-
---
--- Name: skolas id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolas ALTER COLUMN id SET DEFAULT nextval('public.skolas_id_seq'::regclass);
-
-
---
--- Name: skoleni id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni ALTER COLUMN id SET DEFAULT nextval('public.skoleni_id_seq'::regclass);
 
-
---
--- Name: skolotaji id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji ALTER COLUMN id SET DEFAULT nextval('public.skolotaji_id_seq'::regclass);
 
-
---
--- Name: stundu_saraksts id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts ALTER COLUMN id SET DEFAULT nextval('public.stundu_saraksts_id_seq'::regclass);
-
-
---
--- Data for Name: atzimes; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.atzimes (id, skolens_id, prieksmets_id, skolotajs_id, atzime, atzimes_veids, datums, skola_id) FROM stdin;
 36001	1201	11	112	5	ikdienas	2026-11-28	2
@@ -77592,11 +77411,6 @@ COPY public.kavejumi (id, skolens_id, prieksmets_id, datums, attaisnots, skola_i
 1874	1194	5	2026-12-03	f	1
 \.
 
-
---
--- Data for Name: klases; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.klases (id, nosaukums, audzinatajs_id, skola_id) FROM stdin;
 1	5A	1	1
 2	6A	6	1
@@ -83146,371 +82960,131 @@ COPY public.stundu_saraksts (id, klase_id, prieksmets_id, skolotajs_id, nedelas_
 2700	90	52	182	5	6	6
 \.
 
-
---
--- Name: atzimes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.atzimes_id_seq', 73500, true);
-
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.kavejumi_id_seq', 3686, true);
 
-
---
--- Name: klases_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.klases_id_seq', 90, true);
-
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.prieksmeti_id_seq', 60, true);
 
-
---
--- Name: skolas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.skolas_id_seq', 6, true);
-
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.skoleni_id_seq', 2450, true);
 
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.skolotaji_id_seq', 200, true);
 
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.stundu_saraksts_id_seq', 2700, true);
-
-
---
--- Name: atzimes atzimes_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_pkey PRIMARY KEY (id);
 
-
---
--- Name: atzimes atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key UNIQUE (skolens_id, prieksmets_id, datums, atzimes_veids);
-
-
---
--- Name: kavejumi kavejumi_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_pkey PRIMARY KEY (id);
 
-
---
--- Name: kavejumi kavejumi_skolens_id_prieksmets_id_datums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_prieksmets_id_datums_key UNIQUE (skolens_id, prieksmets_id, datums);
-
-
---
--- Name: klases klases_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_pkey PRIMARY KEY (id);
 
-
---
--- Name: klases klases_skola_nosaukums_unikals; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_skola_nosaukums_unikals UNIQUE (skola_id, nosaukums);
-
-
---
--- Name: prieksmeti prieksmeti_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_pkey PRIMARY KEY (id);
 
-
---
--- Name: prieksmeti prieksmeti_skola_nosaukums_unikals; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_skola_nosaukums_unikals UNIQUE (skola_id, nosaukums);
-
-
---
--- Name: skolas skolas_nosaukums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolas
     ADD CONSTRAINT skolas_nosaukums_key UNIQUE (nosaukums);
 
-
---
--- Name: skolas skolas_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolas
     ADD CONSTRAINT skolas_pkey PRIMARY KEY (id);
-
-
---
--- Name: skoleni skoleni_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_pkey PRIMARY KEY (id);
 
-
---
--- Name: skolotaji skolotaji_epasts_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_epasts_key UNIQUE (epasts);
-
-
---
--- Name: skolotaji skolotaji_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_pkey PRIMARY KEY (id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key UNIQUE (klase_id, nedelas_diena, stundas_nr);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_pkey PRIMARY KEY (id);
 
-
---
--- Name: idx_atzimes_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_atzimes_skola ON public.atzimes USING btree (skola_id);
-
-
---
--- Name: idx_kavejumi_skola; Type: INDEX; Schema: public; Owner: journal
---
 
 CREATE INDEX idx_kavejumi_skola ON public.kavejumi USING btree (skola_id);
 
-
---
--- Name: idx_klases_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_klases_skola ON public.klases USING btree (skola_id);
-
-
---
--- Name: idx_skoleni_skola; Type: INDEX; Schema: public; Owner: journal
---
 
 CREATE INDEX idx_skoleni_skola ON public.skoleni USING btree (skola_id);
 
-
---
--- Name: idx_skolotaji_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_skolotaji_skola ON public.skolotaji USING btree (skola_id);
 
-
---
--- Name: idx_stundu_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_stundu_skola ON public.stundu_saraksts USING btree (skola_id);
-
-
---
--- Name: atzimes atzimes_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: atzimes atzimes_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: atzimes atzimes_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
 
-
---
--- Name: atzimes atzimes_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
-
-
---
--- Name: kavejumi kavejumi_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: kavejumi kavejumi_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: kavejumi kavejumi_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
 
-
---
--- Name: klases klases_audzinatajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_audzinatajs_id_fkey FOREIGN KEY (audzinatajs_id) REFERENCES public.skolotaji(id);
-
-
---
--- Name: klases klases_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: prieksmeti prieksmeti_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: skoleni skoleni_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
 
-
---
--- Name: skoleni skoleni_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: skolotaji skolotaji_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
 
-
---
--- Name: SCHEMA public; Type: ACL; Schema: -; Owner: journal
---
-
 REVOKE USAGE ON SCHEMA public FROM PUBLIC;
-
-
---
--- PostgreSQL database dump complete
---
 
 \unrestrict TYIBXC0sDUDda2Cnv7Uw5dhebrPdLKD6zIuaY7kydxqHsx2oxSmb03Do5UFIgcB
 

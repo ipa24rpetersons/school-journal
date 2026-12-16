@@ -1,12 +1,4 @@
---
--- PostgreSQL database dump
---
-
 \restrict V6qy1oAfg13jHCm26jzPPURpnY9Yoj3FzbiZYXs1e3Y3dLhtCKjO3sHbi078gfZ
-
--- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
--- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -17,26 +9,11 @@ SET check_function_bodies = false;
 SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
-
---
--- Name: public; Type: SCHEMA; Schema: -; Owner: journal
---
-
--- *not* creating schema, since initdb creates it
-
+reating schema, since initdb creates it
 
 ALTER SCHEMA public OWNER TO journal;
 
---
--- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: journal
---
-
 COMMENT ON SCHEMA public IS '';
-
-
---
--- Name: atrast_lietotaju(text); Type: FUNCTION; Schema: public; Owner: journal
---
 
 CREATE FUNCTION public.atrast_lietotaju(p_epasts text) RETURNS TABLE(id integer, skola_id integer, paroles_hash text, loma text)
     LANGUAGE sql STABLE SECURITY DEFINER
@@ -47,12 +24,7 @@ CREATE FUNCTION public.atrast_lietotaju(p_epasts text) RETURNS TABLE(id integer,
      WHERE l.epasts = p_epasts
 $$;
 
-
 ALTER FUNCTION public.atrast_lietotaju(p_epasts text) OWNER TO journal;
-
---
--- Name: pasreizejais_skolens_ids(); Type: FUNCTION; Schema: public; Owner: journal
---
 
 CREATE FUNCTION public.pasreizejais_skolens_ids() RETURNS SETOF integer
     LANGUAGE sql STABLE SECURITY DEFINER
@@ -66,12 +38,7 @@ CREATE FUNCTION public.pasreizejais_skolens_ids() RETURNS SETOF integer
      WHERE lietotajs_id = NULLIF(current_setting('app.lietotajs_id', true), '')::int
 $$;
 
-
 ALTER FUNCTION public.pasreizejais_skolens_ids() OWNER TO journal;
-
---
--- Name: pasreizejais_skolotajs_id(); Type: FUNCTION; Schema: public; Owner: journal
---
 
 CREATE FUNCTION public.pasreizejais_skolotajs_id() RETURNS integer
     LANGUAGE sql STABLE SECURITY DEFINER
@@ -82,16 +49,11 @@ CREATE FUNCTION public.pasreizejais_skolotajs_id() RETURNS integer
        AND loma = 'skolotajs'
 $$;
 
-
 ALTER FUNCTION public.pasreizejais_skolotajs_id() OWNER TO journal;
 
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
-
---
--- Name: atzimes; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.atzimes (
     id integer NOT NULL,
@@ -105,12 +67,7 @@ CREATE TABLE public.atzimes (
     CONSTRAINT atzimes_atzime_check CHECK (((atzime >= 1) AND (atzime <= 10)))
 );
 
-
 ALTER TABLE public.atzimes OWNER TO journal;
-
---
--- Name: atzimes_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.atzimes_id_seq
     AS integer
@@ -120,19 +77,9 @@ CREATE SEQUENCE public.atzimes_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.atzimes_id_seq OWNER TO journal;
 
---
--- Name: atzimes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.atzimes_id_seq OWNED BY public.atzimes.id;
-
-
---
--- Name: kavejumi; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.kavejumi (
     id integer NOT NULL,
@@ -143,12 +90,7 @@ CREATE TABLE public.kavejumi (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.kavejumi OWNER TO journal;
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.kavejumi_id_seq
     AS integer
@@ -158,19 +100,9 @@ CREATE SEQUENCE public.kavejumi_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNER TO journal;
 
---
--- Name: kavejumi_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.kavejumi_id_seq OWNED BY public.kavejumi.id;
-
-
---
--- Name: klases; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.klases (
     id integer NOT NULL,
@@ -179,12 +111,7 @@ CREATE TABLE public.klases (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.klases OWNER TO journal;
-
---
--- Name: klases_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.klases_id_seq
     AS integer
@@ -194,19 +121,9 @@ CREATE SEQUENCE public.klases_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.klases_id_seq OWNER TO journal;
 
---
--- Name: klases_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.klases_id_seq OWNED BY public.klases.id;
-
-
---
--- Name: lietotaji; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.lietotaji (
     id integer NOT NULL,
@@ -220,12 +137,7 @@ CREATE TABLE public.lietotaji (
     CONSTRAINT lietotaji_loma_check CHECK ((loma = ANY (ARRAY['administrators'::text, 'skolotajs'::text, 'skolens'::text, 'vecaks'::text])))
 );
 
-
 ALTER TABLE public.lietotaji OWNER TO journal;
-
---
--- Name: lietotaji_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.lietotaji_id_seq
     AS integer
@@ -235,19 +147,9 @@ CREATE SEQUENCE public.lietotaji_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.lietotaji_id_seq OWNER TO journal;
 
---
--- Name: lietotaji_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.lietotaji_id_seq OWNED BY public.lietotaji.id;
-
-
---
--- Name: prieksmeti; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.prieksmeti (
     id integer NOT NULL,
@@ -255,12 +157,7 @@ CREATE TABLE public.prieksmeti (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.prieksmeti OWNER TO journal;
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.prieksmeti_id_seq
     AS integer
@@ -270,19 +167,9 @@ CREATE SEQUENCE public.prieksmeti_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNER TO journal;
 
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.prieksmeti_id_seq OWNED BY public.prieksmeti.id;
-
-
---
--- Name: skolas; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skolas (
     id integer NOT NULL,
@@ -292,10 +179,6 @@ CREATE TABLE public.skolas (
 
 ALTER TABLE public.skolas OWNER TO journal;
 
---
--- Name: skolas_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
-
 CREATE SEQUENCE public.skolas_id_seq
     AS integer
     START WITH 1
@@ -304,19 +187,9 @@ CREATE SEQUENCE public.skolas_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skolas_id_seq OWNER TO journal;
 
---
--- Name: skolas_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skolas_id_seq OWNED BY public.skolas.id;
-
-
---
--- Name: skoleni; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skoleni (
     id integer NOT NULL,
@@ -325,12 +198,7 @@ CREATE TABLE public.skoleni (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.skoleni OWNER TO journal;
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skoleni_id_seq
     AS integer
@@ -340,19 +208,10 @@ CREATE SEQUENCE public.skoleni_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.skoleni_id_seq OWNER TO journal;
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
 
 ALTER SEQUENCE public.skoleni_id_seq OWNED BY public.skoleni.id;
 
-
---
--- Name: skolotaji; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.skolotaji (
     id integer NOT NULL,
@@ -363,10 +222,6 @@ CREATE TABLE public.skolotaji (
 
 
 ALTER TABLE public.skolotaji OWNER TO journal;
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.skolotaji_id_seq
     AS integer
@@ -379,16 +234,7 @@ CREATE SEQUENCE public.skolotaji_id_seq
 
 ALTER SEQUENCE public.skolotaji_id_seq OWNER TO journal;
 
---
--- Name: skolotaji_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.skolotaji_id_seq OWNED BY public.skolotaji.id;
-
-
---
--- Name: stundu_saraksts; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.stundu_saraksts (
     id integer NOT NULL,
@@ -402,12 +248,7 @@ CREATE TABLE public.stundu_saraksts (
     CONSTRAINT stundu_saraksts_stundas_nr_check CHECK (((stundas_nr >= 1) AND (stundas_nr <= 10)))
 );
 
-
 ALTER TABLE public.stundu_saraksts OWNER TO journal;
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE; Schema: public; Owner: journal
---
 
 CREATE SEQUENCE public.stundu_saraksts_id_seq
     AS integer
@@ -417,19 +258,9 @@ CREATE SEQUENCE public.stundu_saraksts_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNER TO journal;
 
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: journal
---
-
 ALTER SEQUENCE public.stundu_saraksts_id_seq OWNED BY public.stundu_saraksts.id;
-
-
---
--- Name: vecaki_skoleni; Type: TABLE; Schema: public; Owner: journal
---
 
 CREATE TABLE public.vecaki_skoleni (
     lietotajs_id integer NOT NULL,
@@ -437,75 +268,25 @@ CREATE TABLE public.vecaki_skoleni (
     skola_id integer NOT NULL
 );
 
-
 ALTER TABLE public.vecaki_skoleni OWNER TO journal;
-
---
--- Name: atzimes id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes ALTER COLUMN id SET DEFAULT nextval('public.atzimes_id_seq'::regclass);
 
-
---
--- Name: kavejumi id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi ALTER COLUMN id SET DEFAULT nextval('public.kavejumi_id_seq'::regclass);
-
-
---
--- Name: klases id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases ALTER COLUMN id SET DEFAULT nextval('public.klases_id_seq'::regclass);
 
-
---
--- Name: lietotaji id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.lietotaji ALTER COLUMN id SET DEFAULT nextval('public.lietotaji_id_seq'::regclass);
-
-
---
--- Name: prieksmeti id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti ALTER COLUMN id SET DEFAULT nextval('public.prieksmeti_id_seq'::regclass);
 
-
---
--- Name: skolas id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolas ALTER COLUMN id SET DEFAULT nextval('public.skolas_id_seq'::regclass);
-
-
---
--- Name: skoleni id; Type: DEFAULT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni ALTER COLUMN id SET DEFAULT nextval('public.skoleni_id_seq'::regclass);
 
-
---
--- Name: skolotaji id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji ALTER COLUMN id SET DEFAULT nextval('public.skolotaji_id_seq'::regclass);
 
-
---
--- Name: stundu_saraksts id; Type: DEFAULT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts ALTER COLUMN id SET DEFAULT nextval('public.stundu_saraksts_id_seq'::regclass);
-
-
---
--- Data for Name: atzimes; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.atzimes (id, skolens_id, prieksmets_id, skolotajs_id, atzime, atzimes_veids, datums, skola_id) FROM stdin;
 36001	1201	11	112	5	ikdienas	2026-11-28	2
@@ -74010,11 +73791,6 @@ COPY public.atzimes (id, skolens_id, prieksmets_id, skolotajs_id, atzime, atzime
 73500	2450	60	181	6	ikdienas	2026-11-08	6
 \.
 
-
---
--- Data for Name: kavejumi; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.kavejumi (id, skolens_id, prieksmets_id, datums, attaisnots, skola_id) FROM stdin;
 1875	1201	12	2026-12-06	f	2
 1876	1201	12	2026-12-03	t	2
@@ -80356,10 +80132,6 @@ COPY public.skoleni (id, pilns_vards, klase_id, skola_id) FROM stdin;
 \.
 
 
---
--- Data for Name: skolotaji; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.skolotaji (id, pilns_vards, epasts, skola_id) FROM stdin;
 101	Jānis Bērziņš	skolotajs2_1@skola.lv	2
 102	Līga Bērziņš	skolotajs2_2@skola.lv	2
@@ -80562,11 +80334,6 @@ COPY public.skolotaji (id, pilns_vards, epasts, skola_id) FROM stdin;
 199	Inese Liepiņš	skolotajs6_19@skola.lv	6
 200	Anna Krūmiņš	skolotajs6_20@skola.lv	6
 \.
-
-
---
--- Data for Name: stundu_saraksts; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.stundu_saraksts (id, klase_id, prieksmets_id, skolotajs_id, nedelas_diena, stundas_nr, skola_id) FROM stdin;
 1201	41	14	106	1	1	2
@@ -83271,920 +83038,311 @@ COPY public.stundu_saraksts (id, klase_id, prieksmets_id, skolotajs_id, nedelas_
 2700	90	52	182	5	6	6
 \.
 
-
---
--- Data for Name: vecaki_skoleni; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.vecaki_skoleni (lietotajs_id, skolens_id, skola_id) FROM stdin;
 4	1	1
 \.
 
-
---
--- Name: atzimes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.atzimes_id_seq', 73500, true);
 
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.kavejumi_id_seq', 3686, true);
-
-
---
--- Name: klases_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.klases_id_seq', 90, true);
-
-
---
--- Name: lietotaji_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.lietotaji_id_seq', 5, true);
 
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.prieksmeti_id_seq', 60, true);
-
-
---
--- Name: skolas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.skolas_id_seq', 6, true);
 
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.skoleni_id_seq', 2450, true);
-
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.skolotaji_id_seq', 200, true);
 
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.stundu_saraksts_id_seq', 2700, true);
-
-
---
--- Name: atzimes atzimes_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_pkey PRIMARY KEY (id);
 
-
---
--- Name: atzimes atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key UNIQUE (skolens_id, prieksmets_id, datums, atzimes_veids);
-
-
---
--- Name: kavejumi kavejumi_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_pkey PRIMARY KEY (id);
 
-
---
--- Name: kavejumi kavejumi_skolens_id_prieksmets_id_datums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_prieksmets_id_datums_key UNIQUE (skolens_id, prieksmets_id, datums);
-
-
---
--- Name: klases klases_id_skola_uq; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_id_skola_uq UNIQUE (id, skola_id);
 
-
---
--- Name: klases klases_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_pkey PRIMARY KEY (id);
-
-
---
--- Name: klases klases_skola_nosaukums_unikals; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_skola_nosaukums_unikals UNIQUE (skola_id, nosaukums);
 
-
---
--- Name: lietotaji lietotaji_epasts_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.lietotaji
     ADD CONSTRAINT lietotaji_epasts_key UNIQUE (epasts);
-
-
---
--- Name: lietotaji lietotaji_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.lietotaji
     ADD CONSTRAINT lietotaji_pkey PRIMARY KEY (id);
 
-
---
--- Name: prieksmeti prieksmeti_id_skola_uq; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_id_skola_uq UNIQUE (id, skola_id);
-
-
---
--- Name: prieksmeti prieksmeti_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_pkey PRIMARY KEY (id);
 
-
---
--- Name: prieksmeti prieksmeti_skola_nosaukums_unikals; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_skola_nosaukums_unikals UNIQUE (skola_id, nosaukums);
-
-
---
--- Name: skolas skolas_nosaukums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolas
     ADD CONSTRAINT skolas_nosaukums_key UNIQUE (nosaukums);
 
-
---
--- Name: skolas skolas_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolas
     ADD CONSTRAINT skolas_pkey PRIMARY KEY (id);
-
-
---
--- Name: skoleni skoleni_id_skola_uq; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_id_skola_uq UNIQUE (id, skola_id);
 
-
---
--- Name: skoleni skoleni_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_pkey PRIMARY KEY (id);
-
-
---
--- Name: skolotaji skolotaji_epasts_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_epasts_key UNIQUE (epasts);
 
-
---
--- Name: skolotaji skolotaji_id_skola_uq; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_id_skola_uq UNIQUE (id, skola_id);
-
-
---
--- Name: skolotaji skolotaji_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_pkey PRIMARY KEY (id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key UNIQUE (klase_id, nedelas_diena, stundas_nr);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_pkey PRIMARY KEY (id);
 
-
---
--- Name: vecaki_skoleni vecaki_skoleni_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.vecaki_skoleni
     ADD CONSTRAINT vecaki_skoleni_pkey PRIMARY KEY (lietotajs_id, skolens_id);
 
-
---
--- Name: idx_atzimes_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_atzimes_skola ON public.atzimes USING btree (skola_id);
-
-
---
--- Name: idx_kavejumi_skola; Type: INDEX; Schema: public; Owner: journal
---
 
 CREATE INDEX idx_kavejumi_skola ON public.kavejumi USING btree (skola_id);
 
-
---
--- Name: idx_klases_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_klases_skola ON public.klases USING btree (skola_id);
-
-
---
--- Name: idx_skoleni_skola; Type: INDEX; Schema: public; Owner: journal
---
 
 CREATE INDEX idx_skoleni_skola ON public.skoleni USING btree (skola_id);
 
-
---
--- Name: idx_skolotaji_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_skolotaji_skola ON public.skolotaji USING btree (skola_id);
 
-
---
--- Name: idx_stundu_skola; Type: INDEX; Schema: public; Owner: journal
---
-
 CREATE INDEX idx_stundu_skola ON public.stundu_saraksts USING btree (skola_id);
-
-
---
--- Name: atzimes atzimes_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: atzimes atzimes_prieksmets_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_prieksmets_skola_fk FOREIGN KEY (prieksmets_id, skola_id) REFERENCES public.prieksmeti(id, skola_id);
-
-
---
--- Name: atzimes atzimes_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: atzimes atzimes_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
-
-
---
--- Name: atzimes atzimes_skolens_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_skola_fk FOREIGN KEY (skolens_id, skola_id) REFERENCES public.skoleni(id, skola_id);
 
-
---
--- Name: atzimes atzimes_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
-
-
---
--- Name: atzimes atzimes_skolotajs_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolotajs_skola_fk FOREIGN KEY (skolotajs_id, skola_id) REFERENCES public.skolotaji(id, skola_id);
 
-
---
--- Name: kavejumi kavejumi_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
-
-
---
--- Name: kavejumi kavejumi_prieksmets_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_prieksmets_skola_fk FOREIGN KEY (prieksmets_id, skola_id) REFERENCES public.prieksmeti(id, skola_id);
 
-
---
--- Name: kavejumi kavejumi_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: kavejumi kavejumi_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
 
-
---
--- Name: kavejumi kavejumi_skolens_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_skola_fk FOREIGN KEY (skolens_id, skola_id) REFERENCES public.skoleni(id, skola_id);
-
-
---
--- Name: klases klases_audzinatajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_audzinatajs_id_fkey FOREIGN KEY (audzinatajs_id) REFERENCES public.skolotaji(id);
 
-
---
--- Name: klases klases_audzinatajs_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_audzinatajs_skola_fk FOREIGN KEY (audzinatajs_id, skola_id) REFERENCES public.skolotaji(id, skola_id);
-
-
---
--- Name: klases klases_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: lietotaji lietotaji_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.lietotaji
     ADD CONSTRAINT lietotaji_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: lietotaji lietotaji_skolens_id_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.lietotaji
     ADD CONSTRAINT lietotaji_skolens_id_skola_id_fkey FOREIGN KEY (skolens_id, skola_id) REFERENCES public.skoleni(id, skola_id);
 
-
---
--- Name: lietotaji lietotaji_skolotajs_id_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.lietotaji
     ADD CONSTRAINT lietotaji_skolotajs_id_skola_id_fkey FOREIGN KEY (skolotajs_id, skola_id) REFERENCES public.skolotaji(id, skola_id);
-
-
---
--- Name: prieksmeti prieksmeti_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: skoleni skoleni_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
-
-
---
--- Name: skoleni skoleni_klase_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_klase_skola_fk FOREIGN KEY (klase_id, skola_id) REFERENCES public.klases(id, skola_id);
 
-
---
--- Name: skoleni skoleni_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: skolotaji skolotaji_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
 
-
---
--- Name: stundu_saraksts stundu_klase_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_klase_skola_fk FOREIGN KEY (klase_id, skola_id) REFERENCES public.klases(id, skola_id);
-
-
---
--- Name: stundu_saraksts stundu_prieksmets_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_prieksmets_skola_fk FOREIGN KEY (prieksmets_id, skola_id) REFERENCES public.prieksmeti(id, skola_id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
 
-
---
--- Name: stundu_saraksts stundu_skolotajs_skola_fk; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_skolotajs_skola_fk FOREIGN KEY (skolotajs_id, skola_id) REFERENCES public.skolotaji(id, skola_id);
-
-
---
--- Name: vecaki_skoleni vecaki_skoleni_lietotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.vecaki_skoleni
     ADD CONSTRAINT vecaki_skoleni_lietotajs_id_fkey FOREIGN KEY (lietotajs_id) REFERENCES public.lietotaji(id) ON DELETE CASCADE;
 
-
---
--- Name: vecaki_skoleni vecaki_skoleni_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.vecaki_skoleni
     ADD CONSTRAINT vecaki_skoleni_skola_id_fkey FOREIGN KEY (skola_id) REFERENCES public.skolas(id);
-
-
---
--- Name: vecaki_skoleni vecaki_skoleni_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.vecaki_skoleni
     ADD CONSTRAINT vecaki_skoleni_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
 
-
---
--- Name: vecaki_skoleni vecaki_skoleni_skolens_id_skola_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.vecaki_skoleni
     ADD CONSTRAINT vecaki_skoleni_skolens_id_skola_id_fkey FOREIGN KEY (skolens_id, skola_id) REFERENCES public.skoleni(id, skola_id);
 
-
---
--- Name: atzimes; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.atzimes ENABLE ROW LEVEL SECURITY;
 
---
--- Name: kavejumi; Type: ROW SECURITY; Schema: public; Owner: journal
---
 
 ALTER TABLE public.kavejumi ENABLE ROW LEVEL SECURITY;
 
---
--- Name: klases; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.klases ENABLE ROW LEVEL SECURITY;
-
---
--- Name: lietotaji; Type: ROW SECURITY; Schema: public; Owner: journal
---
 
 ALTER TABLE public.lietotaji ENABLE ROW LEVEL SECURITY;
 
---
--- Name: atzimes lomu_piekluve_dzesana; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY lomu_piekluve_dzesana ON public.atzimes AS RESTRICTIVE FOR DELETE TO lietotne USING ((current_setting('app.loma'::text, true) = 'administrators'::text));
-
-
---
--- Name: kavejumi lomu_piekluve_dzesana; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY lomu_piekluve_dzesana ON public.kavejumi AS RESTRICTIVE FOR DELETE TO lietotne USING ((current_setting('app.loma'::text, true) = 'administrators'::text));
 
-
---
--- Name: atzimes lomu_piekluve_labosana; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY lomu_piekluve_labosana ON public.atzimes AS RESTRICTIVE FOR UPDATE TO lietotne USING (((current_setting('app.loma'::text, true) = 'administrators'::text) OR ((current_setting('app.loma'::text, true) = 'skolotajs'::text) AND (skolotajs_id = public.pasreizejais_skolotajs_id())))) WITH CHECK (((current_setting('app.loma'::text, true) = 'administrators'::text) OR ((current_setting('app.loma'::text, true) = 'skolotajs'::text) AND (skolotajs_id = public.pasreizejais_skolotajs_id()))));
-
-
---
--- Name: kavejumi lomu_piekluve_labosana; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY lomu_piekluve_labosana ON public.kavejumi AS RESTRICTIVE FOR UPDATE TO lietotne USING ((current_setting('app.loma'::text, true) = ANY (ARRAY['administrators'::text, 'skolotajs'::text]))) WITH CHECK ((current_setting('app.loma'::text, true) = ANY (ARRAY['administrators'::text, 'skolotajs'::text])));
 
-
---
--- Name: atzimes lomu_piekluve_lasisana; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY lomu_piekluve_lasisana ON public.atzimes AS RESTRICTIVE FOR SELECT TO lietotne USING (((current_setting('app.loma'::text, true) = 'administrators'::text) OR ((current_setting('app.loma'::text, true) = ANY (ARRAY['skolens'::text, 'vecaks'::text])) AND (skolens_id IN ( SELECT public.pasreizejais_skolens_ids() AS pasreizejais_skolens_ids))) OR ((current_setting('app.loma'::text, true) = 'skolotajs'::text) AND (skolotajs_id = public.pasreizejais_skolotajs_id()))));
-
-
---
--- Name: kavejumi lomu_piekluve_lasisana; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY lomu_piekluve_lasisana ON public.kavejumi AS RESTRICTIVE FOR SELECT TO lietotne USING (((current_setting('app.loma'::text, true) = 'administrators'::text) OR ((current_setting('app.loma'::text, true) = ANY (ARRAY['skolens'::text, 'vecaks'::text])) AND (skolens_id IN ( SELECT public.pasreizejais_skolens_ids() AS pasreizejais_skolens_ids))) OR (current_setting('app.loma'::text, true) = 'skolotajs'::text)));
 
-
---
--- Name: atzimes lomu_piekluve_rakstisana; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY lomu_piekluve_rakstisana ON public.atzimes AS RESTRICTIVE FOR INSERT TO lietotne WITH CHECK (((current_setting('app.loma'::text, true) = 'administrators'::text) OR ((current_setting('app.loma'::text, true) = 'skolotajs'::text) AND (skolotajs_id = public.pasreizejais_skolotajs_id()))));
-
-
---
--- Name: kavejumi lomu_piekluve_rakstisana; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY lomu_piekluve_rakstisana ON public.kavejumi AS RESTRICTIVE FOR INSERT TO lietotne WITH CHECK ((current_setting('app.loma'::text, true) = ANY (ARRAY['administrators'::text, 'skolotajs'::text])));
 
-
---
--- Name: prieksmeti; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.prieksmeti ENABLE ROW LEVEL SECURITY;
-
---
--- Name: skolas; Type: ROW SECURITY; Schema: public; Owner: journal
---
 
 ALTER TABLE public.skolas ENABLE ROW LEVEL SECURITY;
 
---
--- Name: atzimes skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY skolas_izolacija ON public.atzimes TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
-
-
---
--- Name: kavejumi skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY skolas_izolacija ON public.kavejumi TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
 
-
---
--- Name: klases skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY skolas_izolacija ON public.klases TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
-
-
---
--- Name: lietotaji skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY skolas_izolacija ON public.lietotaji TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
 
-
---
--- Name: prieksmeti skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY skolas_izolacija ON public.prieksmeti TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
-
-
---
--- Name: skolas skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY skolas_izolacija ON public.skolas TO lietotne USING ((id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
 
-
---
--- Name: skoleni skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY skolas_izolacija ON public.skoleni TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
-
-
---
--- Name: skolotaji skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY skolas_izolacija ON public.skolotaji TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
 
-
---
--- Name: stundu_saraksts skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
-
 CREATE POLICY skolas_izolacija ON public.stundu_saraksts TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
-
-
---
--- Name: vecaki_skoleni skolas_izolacija; Type: POLICY; Schema: public; Owner: journal
---
 
 CREATE POLICY skolas_izolacija ON public.vecaki_skoleni TO lietotne USING ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer)) WITH CHECK ((skola_id = (NULLIF(current_setting('app.skola_id'::text, true), ''::text))::integer));
 
-
---
--- Name: skoleni; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.skoleni ENABLE ROW LEVEL SECURITY;
-
---
--- Name: skolotaji; Type: ROW SECURITY; Schema: public; Owner: journal
---
 
 ALTER TABLE public.skolotaji ENABLE ROW LEVEL SECURITY;
 
---
--- Name: stundu_saraksts; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.stundu_saraksts ENABLE ROW LEVEL SECURITY;
 
---
--- Name: vecaki_skoleni; Type: ROW SECURITY; Schema: public; Owner: journal
---
-
 ALTER TABLE public.vecaki_skoleni ENABLE ROW LEVEL SECURITY;
-
---
--- Name: SCHEMA public; Type: ACL; Schema: -; Owner: journal
---
 
 REVOKE USAGE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE ON SCHEMA public TO lietotne;
 
-
---
--- Name: FUNCTION atrast_lietotaju(p_epasts text); Type: ACL; Schema: public; Owner: journal
---
-
 GRANT ALL ON FUNCTION public.atrast_lietotaju(p_epasts text) TO lietotne;
-
-
---
--- Name: FUNCTION pasreizejais_skolens_ids(); Type: ACL; Schema: public; Owner: journal
---
 
 GRANT ALL ON FUNCTION public.pasreizejais_skolens_ids() TO lietotne;
 
-
---
--- Name: FUNCTION pasreizejais_skolotajs_id(); Type: ACL; Schema: public; Owner: journal
---
-
 GRANT ALL ON FUNCTION public.pasreizejais_skolotajs_id() TO lietotne;
-
-
---
--- Name: TABLE atzimes; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.atzimes TO lietotne;
 
-
---
--- Name: SEQUENCE atzimes_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.atzimes_id_seq TO lietotne;
-
-
---
--- Name: TABLE kavejumi; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.kavejumi TO lietotne;
 
-
---
--- Name: SEQUENCE kavejumi_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.kavejumi_id_seq TO lietotne;
-
-
---
--- Name: TABLE klases; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.klases TO lietotne;
 
-
---
--- Name: SEQUENCE klases_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.klases_id_seq TO lietotne;
-
-
---
--- Name: TABLE lietotaji; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.lietotaji TO lietotne;
 
-
---
--- Name: SEQUENCE lietotaji_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.lietotaji_id_seq TO lietotne;
-
-
---
--- Name: TABLE prieksmeti; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.prieksmeti TO lietotne;
 
-
---
--- Name: SEQUENCE prieksmeti_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.prieksmeti_id_seq TO lietotne;
-
-
---
--- Name: TABLE skolas; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.skolas TO lietotne;
 
-
---
--- Name: SEQUENCE skolas_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.skolas_id_seq TO lietotne;
-
-
---
--- Name: TABLE skoleni; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.skoleni TO lietotne;
 
-
---
--- Name: SEQUENCE skoleni_id_seq; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,USAGE ON SEQUENCE public.skoleni_id_seq TO lietotne;
 
-
---
--- Name: TABLE skolotaji; Type: ACL; Schema: public; Owner: journal
---
-
+TABLE skolotaji; Type: ACL; Schema: public; Owner: journal
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.skolotaji TO lietotne;
-
-
---
--- Name: SEQUENCE skolotaji_id_seq; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,USAGE ON SEQUENCE public.skolotaji_id_seq TO lietotne;
 
-
---
--- Name: TABLE stundu_saraksts; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.stundu_saraksts TO lietotne;
-
-
---
--- Name: SEQUENCE stundu_saraksts_id_seq; Type: ACL; Schema: public; Owner: journal
---
 
 GRANT SELECT,USAGE ON SEQUENCE public.stundu_saraksts_id_seq TO lietotne;
 
-
---
--- Name: TABLE vecaki_skoleni; Type: ACL; Schema: public; Owner: journal
---
-
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE public.vecaki_skoleni TO lietotne;
-
-
---
--- PostgreSQL database dump complete
---
 
 \unrestrict V6qy1oAfg13jHCm26jzPPURpnY9Yoj3FzbiZYXs1e3Y3dLhtCKjO3sHbi078gfZ
 

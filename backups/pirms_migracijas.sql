@@ -36196,11 +36196,6 @@ COPY public.atzimes (id, skolens_id, prieksmets_id, skolotajs_id, atzime, atzime
 36000	1200	10	71	8	ikdienas	2026-11-08
 \.
 
-
---
--- Data for Name: kavejumi; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.kavejumi (id, skolens_id, prieksmets_id, datums, attaisnots) FROM stdin;
 1	1	2	2026-12-07	f
 2	6	7	2026-12-07	t
@@ -38078,11 +38073,6 @@ COPY public.kavejumi (id, skolens_id, prieksmets_id, datums, attaisnots) FROM st
 1874	1194	5	2026-12-03	f
 \.
 
-
---
--- Data for Name: klases; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.klases (id, nosaukums, audzinatajs_id) FROM stdin;
 1	5A	1
 2	6A	6
@@ -38126,11 +38116,6 @@ COPY public.klases (id, nosaukums, audzinatajs_id) FROM stdin;
 40	12E	40
 \.
 
-
---
--- Data for Name: prieksmeti; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.prieksmeti (id, nosaukums) FROM stdin;
 1	Matemātika
 2	Latviešu valoda
@@ -38143,11 +38128,6 @@ COPY public.prieksmeti (id, nosaukums) FROM stdin;
 9	Sports
 10	Informātika
 \.
-
-
---
--- Data for Name: skoleni; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.skoleni (id, pilns_vards, klase_id) FROM stdin;
 1	Artūrs Vītols	1
@@ -39352,11 +39332,6 @@ COPY public.skoleni (id, pilns_vards, klase_id) FROM stdin;
 1200	Elza Vītola	40
 \.
 
-
---
--- Data for Name: skolotaji; Type: TABLE DATA; Schema: public; Owner: journal
---
-
 COPY public.skolotaji (id, pilns_vards, epasts) FROM stdin;
 1	Jānis Bērziņš	skolotajs1@skola.lv
 2	Līga Bērziņa	skolotajs2@skola.lv
@@ -39459,11 +39434,6 @@ COPY public.skolotaji (id, pilns_vards, epasts) FROM stdin;
 99	Edgars Krūmiņš	skolotajs99@skola.lv
 100	Anna Bērziņa	skolotajs100@skola.lv
 \.
-
-
---
--- Data for Name: stundu_saraksts; Type: TABLE DATA; Schema: public; Owner: journal
---
 
 COPY public.stundu_saraksts (id, klase_id, prieksmets_id, skolotajs_id, nedelas_diena, stundas_nr) FROM stdin;
 1	1	4	6	1	1
@@ -40668,250 +40638,90 @@ COPY public.stundu_saraksts (id, klase_id, prieksmets_id, skolotajs_id, nedelas_
 1200	40	2	32	5	6
 \.
 
-
---
--- Name: atzimes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.atzimes_id_seq', 36000, true);
-
-
---
--- Name: kavejumi_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.kavejumi_id_seq', 1874, true);
 
-
---
--- Name: klases_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.klases_id_seq', 40, true);
-
-
---
--- Name: prieksmeti_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.prieksmeti_id_seq', 10, true);
 
-
---
--- Name: skoleni_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.skoleni_id_seq', 1200, true);
-
-
---
--- Name: skolotaji_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
 
 SELECT pg_catalog.setval('public.skolotaji_id_seq', 100, true);
 
-
---
--- Name: stundu_saraksts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: journal
---
-
 SELECT pg_catalog.setval('public.stundu_saraksts_id_seq', 1200, true);
-
-
---
--- Name: atzimes atzimes_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_pkey PRIMARY KEY (id);
 
-
---
--- Name: atzimes atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_prieksmets_id_datums_atzimes_veids_key UNIQUE (skolens_id, prieksmets_id, datums, atzimes_veids);
-
-
---
--- Name: kavejumi kavejumi_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_pkey PRIMARY KEY (id);
 
-
---
--- Name: kavejumi kavejumi_skolens_id_prieksmets_id_datums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_prieksmets_id_datums_key UNIQUE (skolens_id, prieksmets_id, datums);
-
-
---
--- Name: klases klases_nosaukums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_nosaukums_key UNIQUE (nosaukums);
 
-
---
--- Name: klases klases_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_pkey PRIMARY KEY (id);
-
-
---
--- Name: prieksmeti prieksmeti_nosaukums_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_nosaukums_key UNIQUE (nosaukums);
 
-
---
--- Name: prieksmeti prieksmeti_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.prieksmeti
     ADD CONSTRAINT prieksmeti_pkey PRIMARY KEY (id);
-
-
---
--- Name: skoleni skoleni_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_pkey PRIMARY KEY (id);
 
-
---
--- Name: skolotaji skolotaji_epasts_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_epasts_key UNIQUE (epasts);
-
-
---
--- Name: skolotaji skolotaji_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.skolotaji
     ADD CONSTRAINT skolotaji_pkey PRIMARY KEY (id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key; Type: CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_nedelas_diena_stundas_nr_key UNIQUE (klase_id, nedelas_diena, stundas_nr);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_pkey; Type: CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_pkey PRIMARY KEY (id);
 
-
---
--- Name: atzimes atzimes_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
-
-
---
--- Name: atzimes atzimes_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
 
-
---
--- Name: atzimes atzimes_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.atzimes
     ADD CONSTRAINT atzimes_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
-
-
---
--- Name: kavejumi kavejumi_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
 
-
---
--- Name: kavejumi kavejumi_skolens_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.kavejumi
     ADD CONSTRAINT kavejumi_skolens_id_fkey FOREIGN KEY (skolens_id) REFERENCES public.skoleni(id);
-
-
---
--- Name: klases klases_audzinatajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.klases
     ADD CONSTRAINT klases_audzinatajs_id_fkey FOREIGN KEY (audzinatajs_id) REFERENCES public.skolotaji(id);
 
-
---
--- Name: skoleni skoleni_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.skoleni
     ADD CONSTRAINT skoleni_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_klase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_klase_id_fkey FOREIGN KEY (klase_id) REFERENCES public.klases(id);
 
-
---
--- Name: stundu_saraksts stundu_saraksts_prieksmets_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
-
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_prieksmets_id_fkey FOREIGN KEY (prieksmets_id) REFERENCES public.prieksmeti(id);
-
-
---
--- Name: stundu_saraksts stundu_saraksts_skolotajs_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: journal
---
 
 ALTER TABLE ONLY public.stundu_saraksts
     ADD CONSTRAINT stundu_saraksts_skolotajs_id_fkey FOREIGN KEY (skolotajs_id) REFERENCES public.skolotaji(id);
 
-
---
--- Name: SCHEMA public; Type: ACL; Schema: -; Owner: journal
---
-
 REVOKE USAGE ON SCHEMA public FROM PUBLIC;
-
-
---
--- PostgreSQL database dump complete
---
 
 \unrestrict K0KZSed3sAApDC4c8zmKZ3HBqnSR1gUKckYtnCjhu7JWxtNy8Ca3x8SANozBki1
 
